@@ -1,17 +1,48 @@
-# AutoDuel 
+Here is the updated `README.md` ready to copy-paste straight into your repo. It puts the **Three.js Browser Port (`autoduel-web.html`)** right at the top and keeps TronMetatron's original Rust documentation intact below:
+
+````markdown
+# AutoDuel (Three.js Browser Port)
 <img width="1586" height="992" alt="image" src="https://github.com/user-attachments/assets/e58c465f-f0e5-4201-af71-6f0068b92eb7" />
 
-
-An unofficial, open-source remake of Origin Systems' *Autoduel* (1985) in Rust: drive the
-highways of 2030, run courier jobs, fight in the arena and build your own armed car. The game
-logic and screens are engine-free Rust; a thin [Bevy](https://bevy.org) shell provides the
-window, input and sound.
+A self-contained **Three.js browser port** of [TronMetatron/AutoDuel](https://github.com/TronMetatron/AutoDuel) (Cardul), an unofficial open-source remake of Origin Systems' *Autoduel* (1985).
 
 **You need your own copy of Autoduel for DOS.** This repository contains none of the original
-game's files: no graphics, maps, text or code. On first start Cardul reads your copy and builds
-its classic graphics and world data from it, the way Exult or ScummVM work.
+game's files: no original graphics, maps, text or code. Everything is decoded locally in your
+browser in memory—nothing is uploaded anywhere.
 
-## Getting started
+---
+
+## Browser Quick Start (No Install / No Rust Required)
+
+1. Download **`autoduel-web.html`** from this repository *(click the file → click **Download raw file** in the top-right)*.
+2. Double-click **`autoduel-web.html`** to open it in Chrome, Edge, Firefox, or Safari (works directly from `file://` with no server needed).
+3. Drag and drop your DOS **Autoduel** folder (or **`Autoduel.zip`**) onto the page, or click **"...or pick the folder"**.
+4. Your parsed game data is cached locally in your browser's `IndexedDB` so you only have to drop your files once (use **Reset / Load different folder** in the top-right to switch or clear).
+
+### What's inside `autoduel-web.html`
+* **Single ~6.5 MB self-contained HTML file** bundling Three.js r149 (MIT), the ported DOS asset/world importer, and the browser game engine.
+* **Classic & Enhanced Graphics (`F10`):** Decodes the original 16-color EGA graphics straight from your DOS files, and bundles the MIT-licensed `assets/gfx_enhanced/` sprites, 16 town backdrops, and 1280×800 HUD frame compressed as **WebP** for compact offline loading.
+* **Required DOS files:** `TABLE.DEC`, `CARS.TLB`, `CARSTOO.TLB`, `TERRAIN.TLB`, `FRAME.TLB`, `INTRO.TLB`, `WIN.TLB`, `CASINO.TLB`, `CITY00.TLB`–`CITY0F.TLB`, `CITYDAT`, `ROADMAP`, `ROADMOD`, `ARENSTUF`, `DRIVERS`, `AUTODUEL.OVL`, and `INIT.OVL`.
+
+### Browser Controls
+```text
+Arrows / WASD    walk, drive, menus
+G                get out of / into car
+M                road map (jump to any road)
+P / Esc          pause / back
+F9               driving speed (simulation rate)
+F10              toggle graphics (classic / enhanced)
+H / F1           help
+```
+In town, doors are the short yellow bars on the building walls: walk into one to go in.
+
+---
+
+## Upstream Rust / Bevy Version (Cardul)
+
+This repository is forked from [TronMetatron/AutoDuel](https://github.com/TronMetatron/AutoDuel). The original Rust + [Bevy](https://bevy.org) desktop version is also included below.
+
+### Getting started (Rust)
 
 1. Install Rust 1.95 or newer (<https://rustup.rs>). On Linux you also need the ALSA and udev
    development packages (`libasound2-dev libudev-dev` on Debian/Ubuntu).
@@ -28,10 +59,7 @@ The first build takes a while. On first start the game checks your files and bui
 find them it shows a setup screen: put the files where it says and press Enter, or drag your
 Autoduel folder onto the window.
 
-The import needs these files from the DOS game: `TABLE.DEC`, `CARS.TLB`, `CARSTOO.TLB`,
-`TERRAIN.TLB`, `FRAME.TLB`, `INTRO.TLB`, `WIN.TLB`, `CASINO.TLB`, `CITY00.TLB`-`CITY0F.TLB`,
-`CITYDAT`, `ROADMAP`, `ROADMOD`, `ARENSTUF`, `DRIVERS`, `AUTODUEL.OVL` and `INIT.OVL`. It can
-also be run on its own: `cargo run -p cardul-import -- <Autoduel folder> assets`.
+The import can also be run on its own: `cargo run -p cardul-import -- <Autoduel folder> assets`.
 
 Options (after `--` when using `cargo run`):
 
@@ -45,7 +73,7 @@ Options (after `--` when using `cargo run`):
 --art SET        graphics for this run: classic or enhanced
 ```
 
-## Graphics: classic or enhanced
+### Graphics: classic or enhanced
 
 - **Classic**: the DOS game's own 16-colour EGA pictures, taken from your copy: the towns,
   cars, roadside objects, title, HUD, font and the newspaper ending. The DOS game has no road
@@ -63,7 +91,7 @@ The enhanced pack's `art.json` lists the sprites used for smooth turns in
 Removing a vehicle's index from this list restores its separate directional pictures.
 The renderer caches the angles it uses in memory and leaves the PNG files unchanged.
 
-## Controls
+### Rust Controls
 
 ```
 Arrows/WASD/pad  walk, drive, menus
@@ -87,7 +115,7 @@ In town, doors are the short yellow bars on the building walls: walk into one to
 Sound is synthesised by the game (there are no sound files): cues for keys, shops, footsteps,
 doors, weapons, hits and crashes, a title tune, and an engine hum that follows your speed.
 
-## Your first hour
+### Your first hour
 
 1. **Start.** You begin in New York on Friday 1-1-2030 with $2,000 and no car. Fridays in New
    York are Amateur Night: sign up at the Arena and fight five weak cars in the loaner car.
@@ -99,20 +127,20 @@ doors, weapons, hits and crashes, a title tune, and an engine hum that follows y
 5. **The story.** At prestige 20, 40, 60, 80 and 95 the Truck Stops and Joe's Bars start to
    talk. Follow the clues to the FBI in New York and Mr. Big.
 
-## Repairs to the original
+### Repairs to the original
 
 Original bugs are fixed and marked `FIX:` in the code: a working calendar, the brain-tape
 soft-lock, the arena AI, hits landing on the side they come from, one horizontal scale for all
 objects, correct salvage prices, the AADA pay cap, the circular quest clues, and the Assembly
 Line telling you why a design fails.
 
-## Saves
+### Saves
 
 Drivers are saved as `saves/<name>.json` next to the `assets` folder, or in the folder given
 with `--saves`. The game saves on every city entry and building visit, on F6, and when you
 close the window.
 
-## Code layout
+### Code layout (Rust)
 
 | crate | folder | what |
 |---|---|---|
@@ -125,7 +153,7 @@ close the window.
 (`cargo run -p cardul-ui --example play -- script.txt`); the commands are listed at the top of
 the file.
 
-## Tests
+### Tests
 
 `cargo test --workspace`. Tests that need the game's data run only after an import (start the
 game once); without it they pass without checking anything. The import's own tests look for
@@ -133,8 +161,5 @@ your copy in `original/` or in the folder named by `CARDUL_ORIGINAL`.
 
 ## Legal
 
-Cardul is a fan project, not affiliated with or endorsed by Origin Systems, Electronic Arts or
-Steve Jackson Games. *Autoduel* and *Car Wars* are trademarks of Steve Jackson Games. The code
-is under the MIT License (see `LICENSE`). The enhanced pictures' text is set in Saira
-(SIL Open Font License 1.1, `assets/gfx_enhanced/OFL.txt`). The setup screen's font is
-font8x8 by Daniel Hepper (public domain).
+This project is an unofficial fan port derived from [TronMetatron/AutoDuel](https://github.com/TronMetatron/AutoDuel) (Cardul), and is not affiliated with or endorsed by Origin Systems, Electronic Arts or Steve Jackson Games. *Autoduel* and *Car Wars* are trademarks of Steve Jackson Games. The code is under the MIT License (see `LICENSE`), and the browser build bundles Three.js r149 (MIT). The enhanced pictures' text is set in Saira (SIL Open Font License 1.1, `assets/gfx_enhanced/OFL.txt`). The setup screen's font is font8x8 by Daniel Hepper (public domain).
+````
