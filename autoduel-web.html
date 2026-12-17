@@ -265,6 +265,8 @@
     <h2>Controls</h2>
     <table>
       <tr><td>WASD / arrows</td><td>steer &amp; drive (the stick points where you want to go)</td></tr>
+      <tr><td>Ctrl / Z</td><td>fire the selected weapon</td></tr>
+      <tr><td>Space / X</td><td>next weapon</td></tr>
       <tr><td>G</td><td>get out of / back into your car</td></tr>
       <tr><td>P / Esc</td><td>pause</td></tr>
       <tr><td>M</td><td>road map — jump to any road</td></tr>
@@ -6620,7 +6622,14 @@ window.addEventListener('keydown', ev => {
   const slot = KEYMAP[ev.code];
   if (slot) { S.held[slot] = true; ev.preventDefault(); }
   if (ev.code === 'KeyG') S.pending.toggleFoot = true;
-  if (ev.code === 'KeyX') S.pending.nextWeapon = true;
+  // SPACE cycles the weapon, as in the DOS original (mod.rs cycle_weapon); X stays as an
+  // alias. The preventDefault is for the browser's "activate the focused button" behaviour:
+  // a button clicked a moment ago (pause, a map entry) keeps focus, and Space would re-fire
+  // it mid-fight. Body is overflow:hidden, so page scroll was never the risk.
+  if (ev.code === 'Space' || ev.code === 'KeyX') {
+    ev.preventDefault();
+    S.pending.nextWeapon = true;
+  }
   if (ev.code === 'KeyP' || ev.code === 'Escape') {
     AudioSys.play('Click');
     if (S.overlay === 'pause') hideOverlay();
