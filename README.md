@@ -1,6 +1,3 @@
-
-
-markdown
 # AutoDuel (Three.js Browser Port)
 <img width="1586" height="992" alt="image" src="https://github.com/user-attachments/assets/e58c465f-f0e5-4201-af71-6f0068b92eb7" />
 
@@ -20,21 +17,27 @@ browser in memory—nothing is uploaded anywhere.
 4. Your parsed game data is cached locally in your browser's `IndexedDB` so you only have to drop your files once (use **Reset / Load different folder** in the top-right to switch or clear).
 
 ### What's inside `autoduel-web.html`
-* **Single ~6.5 MB self-contained HTML file** bundling Three.js r149 (MIT), the ported DOS asset/world importer, and the browser game engine.
+* **Single ~6.7 MB self-contained HTML file** bundling Three.js r149 (MIT), the ported DOS asset/world importer, and the browser game engine.
 * **Classic & Enhanced Graphics (`F10`):** Decodes the original 16-color EGA graphics straight from your DOS files, and bundles the MIT-licensed `assets/gfx_enhanced/` sprites, 16 town backdrops, and 1280×800 HUD frame compressed as **WebP** for compact offline loading.
 * **Required DOS files:** `TABLE.DEC`, `CARS.TLB`, `CARSTOO.TLB`, `TERRAIN.TLB`, `FRAME.TLB`, `INTRO.TLB`, `WIN.TLB`, `CASINO.TLB`, `CITY00.TLB`–`CITY0F.TLB`, `CITYDAT`, `ROADMAP`, `ROADMOD`, `ARENSTUF`, `DRIVERS`, `AUTODUEL.OVL`, and `INIT.OVL`.
 
 ### Browser Controls
 ```text
 Arrows / WASD    walk, drive, menus
+Ctrl, Z          fire
+Space / X        next weapon
 G                get out of / into car
-M                road map (jump to any road)
 P / Esc          pause / back
+
+F1 / H           this help
+F7               sound on/off
 F9               driving speed (simulation rate)
-F10              toggle graphics (classic / enhanced)
-H / F1           help
+F10              graphics (classic / enhanced)
+M                road map (jump to any road)
 ```
 In town, doors are the short yellow bars on the building walls: walk into one to go in.
+Inside a building: **arrows** move the cursor, **Enter** confirms, **Backspace** deletes,
+**Y / N** answer yes-no, **D** buys on the design screen, **Esc** leaves.
 
 ---
 
