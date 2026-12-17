@@ -6914,6 +6914,11 @@ function frame(t) {
           // overlay), so this is the clone path that needs it.
           if (S.battle) S.battle.pendingDamage.length = 0;
         }
+        // The battle can be gone without an overlay: a clone death runs enterCity, which hides
+        // the overlay AND nulls S.battle, so the check below does not fire and the while loop
+        // would take another turn — straight into capture(null). The arena and arrival paths
+        // above break explicitly; this is the one exit that did not.
+        if (!S.battle) break;
         if (S.overlay !== null) break;
       }
     }
