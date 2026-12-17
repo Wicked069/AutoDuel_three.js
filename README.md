@@ -1,6 +1,6 @@
-Here is the updated `README.md` ready to copy-paste straight into your repo. It puts the **Three.js Browser Port (`autoduel-web.html`)** right at the top and keeps TronMetatron's original Rust documentation intact below:
 
-````markdown
+
+markdown
 # AutoDuel (Three.js Browser Port)
 <img width="1586" height="992" alt="image" src="https://github.com/user-attachments/assets/e58c465f-f0e5-4201-af71-6f0068b92eb7" />
 
@@ -162,4 +162,4 @@ your copy in `original/` or in the folder named by `CARDUL_ORIGINAL`.
 ## Legal
 
 This project is an unofficial fan port derived from [TronMetatron/AutoDuel](https://github.com/TronMetatron/AutoDuel) (Cardul), and is not affiliated with or endorsed by Origin Systems, Electronic Arts or Steve Jackson Games. *Autoduel* and *Car Wars* are trademarks of Steve Jackson Games. The code is under the MIT License (see `LICENSE`), and the browser build bundles Three.js r149 (MIT). The enhanced pictures' text is set in Saira (SIL Open Font License 1.1, `assets/gfx_enhanced/OFL.txt`). The setup screen's font is font8x8 by Daniel Hepper (public domain).
-````
+
