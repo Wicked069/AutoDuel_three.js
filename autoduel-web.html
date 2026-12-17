@@ -2028,9 +2028,20 @@ class Battle {
     e.hp = 0;
     e.state = WRECK;
     e.spin = false;
-    if (this.arenaEvent !== null) this.opponentsLeft = Math.max(0, this.opponentsLeft - 1);
     this.sfx.push('Explode');
-    this.say("He won't give you any more trouble!");
+    if (this.arenaEvent !== null) {
+      // hits.rs: the arena counts the roster down, and the LAST one down is the fanfare —
+      // every other wreck on the road gets the plain line instead
+      this.opponentsLeft = Math.max(0, this.opponentsLeft - 1);
+      if (this.opponentsLeft === 0) {
+        this.say('He was the last opponent!');
+        this.sfx.push('Fanfare');
+      } else {
+        this.say("He's out of commission!");
+      }
+    } else {
+      this.say("He won't give you any more trouble!");
+    }
   }
 
   // SPACE: the next slot that holds a weapon (mod.rs cycle_weapon), over the car's 10 slots
@@ -6721,11 +6732,22 @@ function drawDriveHud() {
   const mono = '"Courier New", monospace';
 
   // weapon slots: the abbr in each box, the selected one inverted, empty shows ".."
+  // the SELECTED slot also carries its loaded rounds — "MG 20". Only ammo-bearing weapons get
+  // a count: the laser bills the battery gauge and the heavy rocket is a one-shot, so both
+  // would be lying if they showed a number. MAGAZINE_MAX is 20, so the count is at most two
+  // digits and "MG 20" still fits the 67px box at 16px where 20px would not.
   for (let i = 0; i < 10; i++) {
     const wp = car ? car.weapons[i] : null;
     const sel = !!b && b.selected === i;
+    const info = wp ? WEAPONS[wp.kind] : null;
+    let label = info ? info.abbr : '..';
+    let font = 'bold 20px ' + mono;
+    if (info && sel && info.ammoCost !== null) {
+      label = info.abbr + ' ' + wp.ammo;
+      font = 'bold 16px ' + mono;
+    }
     hudField(ctx, HUD_WPN_RECTS[i], sel ? HUD_SEL_BG : HUD_BOX,
-      wp ? WEAPONS[wp.kind].abbr : '..', sel ? HUD_SEL_INK : HUD_INK, 'bold 20px ' + mono);
+      label, sel ? HUD_SEL_INK : HUD_INK, font);
   }
   // battery: red rising from the bottom of the gauge
   {
