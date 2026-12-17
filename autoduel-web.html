@@ -6907,7 +6907,12 @@ function frame(t) {
             hurtDriver(dmg);
             if (!S.battle || S.driver.health <= 0) break;
           }
-          S.battle.pendingDamage.length = 0;
+          // hurtDriver can end the battle underneath us: a clone death runs kill_driver ->
+          // enterCity, which nulls S.battle (the loop above breaks on exactly that). Without
+          // this guard the drain throws on null and the rest of the frame — render included —
+          // is skipped. A no-clone death leaves S.battle set (gameOver only raises the
+          // overlay), so this is the clone path that needs it.
+          if (S.battle) S.battle.pendingDamage.length = 0;
         }
         if (S.overlay !== null) break;
       }
